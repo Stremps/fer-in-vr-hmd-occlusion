@@ -1,0 +1,15 @@
+split,emotion,image_name,image_path
+val,Sadness,2788.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\2788.jpg
+val,Sadness,2951.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\2951.jpg
+val,Anger,3279.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\3279.jpg
+val,Anger,3305.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\3305.jpg
+val,Surprise,3556.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\3556.jpg
+val,Anger,3732.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\3732.jpg
+val,Anger,3871.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\3871.jpg
+val,Sadness,3952.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\3952.jpg
+val,Fear,4321.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\4321.jpg
+val,Neutral,4346.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\4346.jpg
+val,Disgust,4492.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\4492.jpg
+val,Neutral,4984.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\4984.jpg
+val,Anger,708.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\708.jpg
+val,Anger,901.jpg,C:\Users\Gustavo\Documents\fer-vr-hmd-occlusion\dataset\AffectNet+\human_annotated\validation_set\images\901.jpg

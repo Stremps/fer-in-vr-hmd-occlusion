@@ -1,0 +1,6 @@
+[submodule "external/POSTER_V2"]
+	path = external/POSTER_V2
+	url = https://github.com/Talented-Q/POSTER_V2.git
+[submodule "external/QCS"]
+	path = external/QCS
+	url = https://github.com/birdwcp/QCS.git
