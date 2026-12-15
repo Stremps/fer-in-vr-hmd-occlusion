@@ -1,58 +1,58 @@
-![Reconhecimento de expressões faciais sob oclusão por HMD. POSTER++ no RAF-DB e AffectNet+.](docs/poster/img/capa.png)
+![Facial Expression Recognition Under HMD Occlusion. POSTER++ on RAF-DB and AffectNet+.](docs/poster/img/cover.png)
 
-Quando um visor de realidade virtual encobre parte do rosto, vale a pena reconstruir os olhos ou é melhor classificar apenas a parte visível?
+When a virtual reality headset hides the upper face, does restoring the eyes help a model recognize facial expressions?
 
-Testamos o [POSTER++](https://github.com/Talented-Q/POSTER_V2) em **6.568 fotografias**, cada uma em dez condições: original, visor simulado (HMD), olhos da própria foto reinseridos e sete texturas oculares sintéticas. Mantivemos o rótulo de cada foto e os pesos do modelo fixos.
+We evaluated [POSTER++](https://github.com/Talented-Q/POSTER_V2) on **6,568 photographs** under ten conditions: the original image, a simulated head-mounted display (HMD), the HMD with the original eyes reinserted, and seven variants with synthetic eye textures. We kept the labels and model weights fixed across conditions.
 
-[Resultados](#resultados) · [Grad-CAM](#grad-cam) · [Reprodução](#reprodução) · [Guia completo](docs/poster/REPRODUCAO.md)
+[Results](#results) · [Grad-CAM](#grad-cam) · [Reproduction](#reproduction) · [Full guide](docs/poster/REPRODUCTION.md)
 
-## Resultados
+## Results
 
-**Os olhos originais recuperaram cerca de um quinto da perda de acurácia.** Nenhuma das sete texturas sintéticas superou a condição com o visor e sem reinserção, nem em acurácia nem em F1 macro.
+**Restoring the original eyes recovered about one fifth of the accuracy lost to occlusion:** 20.5% on RAF-DB and 22.6% on AffectNet+. None of the seven synthetic textures outperformed the HMD-only condition on either accuracy or macro F1.
 
-![Acurácia no RAF-DB: 92,21% na foto original, 70,63% com HMD e 75,07% com olhos reinseridos. No AffectNet+: 67,43%, 45,43% e 50,40%.](docs/poster/img/recuperacao.png)
+![Accuracy for the original image, HMD alone, and HMD with original eyes: 92.21%, 70.63%, and 75.07% on RAF-DB; 67.43%, 45.43%, and 50.40% on AffectNet+.](docs/poster/img/recovery.png)
 
-Ao comparar as mesmas imagens antes e depois de reinserir os olhos originais, observamos **cerca de 48 novos erros para cada 100 corrigidos** nas duas bases.
+The average gain hides a trade-off. Comparing predictions for the same photographs before and after reinsertion revealed **about 48 new errors for every 100 errors corrected** on both datasets.
 
-| HMD → olhos originais | RAF-DB | AffectNet+ |
+| HMD alone → original eyes reinserted | RAF-DB | AffectNet+ |
 |---|---:|---:|
-| Erros corrigidos | 261 | 338 |
-| Acertos que passaram a erros | 125 | 164 |
-| Saldo de acertos | +136 | +174 |
+| Errors corrected | 261 | 338 |
+| New errors | 125 | 164 |
+| Net gain in correct predictions | +136 | +174 |
 
-Para um avatar, importa também *qual* expressão mudou. No RAF-DB, a reinserção melhorou o reconhecimento de surpresa, mas reduziu o de expressões neutras.
+For avatar animation, *which* expressions change also matters. On RAF-DB, reinsertion improved recognition of surprise but reduced recognition of neutral expressions.
 
 <details>
-<summary>Comparar as sete texturas sintéticas</summary>
+<summary>Compare the seven synthetic eye textures</summary>
 
-![Variação da acurácia em pontos percentuais. As texturas de surpresa e medo causaram as maiores quedas nas duas bases.](docs/poster/img/texturas.png)
+![Change in accuracy relative to HMD alone, in percentage points. Surprise and fear textures caused the largest drops on both datasets.](docs/poster/img/textures.png)
 
-Aplicamos cada textura a todas as classes. Entre 2.739 imagens do RAF-DB que não eram de surpresa, o modelo previu surpresa em 54 com HMD e em 1.978 com a textura de surpresa.
+We applied each texture to every expression class. Among 2,739 RAF-DB images labeled as something other than surprise, the model predicted surprise **54 times** with the HMD alone and **1,978 times** with the surprise texture.
 
 </details>
 
-[Métricas das 20 combinações](docs/poster/dados/classification_metrics.csv) · [Resultados por expressão](docs/poster/dados/per_class_metrics.csv) · [Matrizes de confusão](docs/poster/dados/confusion_matrices.csv)
+[All 20 dataset–condition combinations](docs/poster/data/classification_metrics.csv) · [Per-class metrics](docs/poster/data/per_class_metrics.csv) · [Confusion matrices](docs/poster/data/confusion_matrices.csv)
 
 ## Grad-CAM
 
-Cada linha acompanha uma fotografia. O mapa mostra a contribuição positiva para a **classe de referência** no ramo visual do POSTER++. O nome abaixo de cada mapa é a **predição**. Compare as cores apenas dentro da mesma linha.
+Each row follows one photograph across four conditions. The heatmap shows positive contributions to the **ground-truth class** in the visual branch of POSTER++. The label below each map is the **predicted class**. Compare colors only within a row.
 
-![Mapas reais do IR50. Para raiva, o modelo previu raiva, tristeza, raiva e surpresa. Para alegria, previu neutro nas três primeiras condições e medo na última.](docs/poster/img/gradcam.png)
+![IR50 Grad-CAM maps. For anger, predictions were anger, sadness, anger, and surprise. For happiness, predictions were neutral in the first three conditions and fear in the last.](docs/poster/img/gradcam.png)
 
-No primeiro exemplo, a textura de surpresa elevou o escore de raiva de 3,82 para 4,17 em relação aos olhos originais. Ainda assim, surpresa venceu com 6,38. O mapa de uma classe, sozinho, não explica a decisão entre as sete.
+In the first row, replacing the original eyes with the surprise texture raised the anger logit from 3.82 to 4.17. Yet the model predicted surprise, which scored 6.38. A heatmap for one class cannot explain how that class ranks against the other six.
 
-O estudo usa imagens estáticas e oclusão simulada. Os olhos originais servem como controle experimental; não foram capturados por um visor físico.
+We used still photographs and simulated occlusion. The original eyes served as an experimental control; they were not captured by a physical headset.
 
-## Reprodução
+## Reproduction
 
-Para recalcular a acurácia e o F1 macro das 20 matrizes incluídas, execute na raiz com Python 3.11. Não é necessário baixar pesos ou fotografias.
+To recalculate accuracy and macro F1 from the 20 included confusion matrices, run this command from the repository root with Python 3.11. No photographs or model weights are required.
 
 ```bash
-python docs/poster/conferir.py
+python docs/poster/verify_results.py
 ```
 
-Para gerar as dez condições, auditar os IDs, executar o POSTER++ e conferir os mapas e perturbações, siga o [guia de reprodução](docs/poster/REPRODUCAO.md). Essa etapa requer o repositório completo, os datasets e os checkpoints.
+To generate all ten conditions, audit image IDs, run POSTER++, and verify the heatmaps and perturbations, follow the [reproduction guide](docs/poster/REPRODUCTION.md). These steps require the full research repository, datasets, and checkpoints.
 
 ---
 
-**Camile Stefany Pereira da Silva e Gustavo Camargo Domingues**  
+**Camile Stefany Pereira da Silva and Gustavo Camargo Domingues**
