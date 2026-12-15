@@ -1,0 +1,27 @@
+{
+  "conditions": ["Baseline", "HMD", "Real_Eyes", "VR_Eyes_Anger", "VR_Eyes_Disgust", "VR_Eyes_Fear", "VR_Eyes_Happiness", "VR_Eyes_Neutral", "VR_Eyes_Sadness", "VR_Eyes_Surprise"],
+  "layer": "ir_back.body3",
+  "seed": 20261215,
+  "atol": 0.00001,
+  "rtol": 0.00001,
+  "bases": {
+    "RAF-DB": {
+      "split": "test",
+      "processed": "processed_datasets/RAF-DB",
+      "geometry": "data_meta/landmarks_rafdb_test.csv",
+      "labels": "dataset/RAF-DB/EmoLabel/list_partition_label.txt",
+      "checkpoint": "external/POSTER_V2/checkpoint/raf-db-model_best.pth",
+      "classes": ["Surprise", "Fear", "Disgust", "Happiness", "Sadness", "Anger", "Neutral"],
+      "paper_id": "test_0017"
+    },
+    "AffectNet+": {
+      "split": "val",
+      "processed": "processed_datasets/AffectNet",
+      "geometry": "data_meta/landmarks_affectnet_val.csv",
+      "labels": "dataset/AffectNet+/human_annotated/validation_set/annotations",
+      "checkpoint": "external/POSTER_V2/checkpoint/affectnet-7-model_best.pth",
+      "classes": ["Neutral", "Happiness", "Sadness", "Surprise", "Fear", "Disgust", "Anger"],
+      "paper_id": "646"
+    }
+  }
+}
