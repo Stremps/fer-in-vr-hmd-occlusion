@@ -1,0 +1,5 @@
+﻿base,status,method,inputs
+AffectNet+,verified,exact_in_memory_rerender,20
+AffectNet+,verified,outside_guard_band,34980
+RAF-DB,verified,exact_in_memory_rerender,20
+RAF-DB,verified,outside_guard_band,30660

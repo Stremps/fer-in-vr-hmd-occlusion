@@ -1,0 +1,14 @@
+{
+  "scope": "complete",
+  "ids": {
+    "RAF-DB": 3068,
+    "AffectNet+": 3500
+  },
+  "inputs": 65680,
+  "paired_inputs": 65680,
+  "valid_true_cams": 65680,
+  "valid_maps": 97522,
+  "valid_perturbations": 768124,
+  "max_logit_diff": 0.0,
+  "shards": 206
+}

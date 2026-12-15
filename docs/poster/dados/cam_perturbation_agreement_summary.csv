@@ -1,0 +1,7 @@
+﻿base,method,inputs,median_concordance
+AffectNet+,blur,34989,0.6666666666666666
+AffectNet+,uniform_gray,34989,0.6666666666666666
+AffectNet+,uniform_local,34989,0.6666666666666666
+RAF-DB,blur,30668,0.6666666666666666
+RAF-DB,uniform_gray,30669,0.6666666666666666
+RAF-DB,uniform_local,30668,0.6666666666666666

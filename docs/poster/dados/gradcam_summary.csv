@@ -1,0 +1,5 @@
+﻿base,target_role,status,n
+AffectNet+,predicted_on_error,ok,20710
+AffectNet+,true,ok,35000
+RAF-DB,predicted_on_error,ok,11132
+RAF-DB,true,ok,30680
